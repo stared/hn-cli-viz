@@ -4,7 +4,8 @@ A minimal CLI tool for browsing Hacker News top stories by hierarchical date nav
 
 ## Features
 
-- Browse HN stories by drilling down from years to specific days
+- **Preview-based navigation**: Each level shows ALL periods with their top story
+- Browse by drilling down: year → month → week → day
 - Stories sorted by popularity (points)
 - Clean, minimal interface following the D3.js philosophy
 - Uses the official HN Algolia API
