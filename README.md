@@ -1,6 +1,6 @@
 # HN Top Stories Browser
 
-A minimal CLI tool for browsing Hacker News top stories by hierarchical date navigation (year ’ month ’ week ’ day).
+A minimal CLI tool for browsing Hacker News top stories by hierarchical date navigation (year ï¿½ month ï¿½ week ï¿½ day).
 
 ## Features
 
@@ -26,13 +26,13 @@ uv run python main.py
 ```
 
 The tool will guide you through:
-1. Select a year (2007-present)
-2. Select a month
-3. Select a week within that month
-4. Select a day within that week
-5. View top 30 stories for that day
+1. See all years (2007-present) with top story for each â†’ select one
+2. See all months with top story for each â†’ select one
+3. See all weeks with top story for each â†’ select one
+4. See all days with top story for each â†’ select one
+5. View full list of top 30 stories for that day
 
-Navigation allows you to go back at any level or exit the program.
+At each level, you can see what was trending before drilling down. Navigation allows you to go back at any level or exit.
 
 ## Dependencies
 
