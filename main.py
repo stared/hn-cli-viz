@@ -14,15 +14,16 @@ API_BASE = "https://hn.algolia.com/api/v1"
 
 def get_top_story(start_ts: int, end_ts: int) -> Optional[dict]:
     """Fetch the single top story for a date range."""
-    url = f"{API_BASE}/search_by_date"
+    # Use /search (not /search_by_date) because it sorts by relevance/popularity
+    url = f"{API_BASE}/search"
     params = {
         "tags": "story",
         "numericFilters": f"created_at_i>{start_ts},created_at_i<{end_ts}",
-        "hitsPerPage": 1000,  # Fetch many to find actual top stories
+        "hitsPerPage": 1,  # Only need the top one
     }
 
     try:
-        response = httpx.get(url, params=params, timeout=30.0)
+        response = httpx.get(url, params=params, timeout=10.0)
         response.raise_for_status()
         data = response.json()
 
@@ -30,13 +31,7 @@ def get_top_story(start_ts: int, end_ts: int) -> Optional[dict]:
         if not hits:
             return None
 
-        # Filter out stories with no points (likely spam/deleted)
-        valid_hits = [h for h in hits if h.get("points", 0) > 0]
-        if not valid_hits:
-            return None
-
-        # Return the story with most points
-        return max(valid_hits, key=lambda x: x.get("points", 0))
+        return hits[0]
     except Exception as e:
         print(f"Error fetching stories: {e}")
         return None
@@ -44,7 +39,8 @@ def get_top_story(start_ts: int, end_ts: int) -> Optional[dict]:
 
 def get_stories(start_ts: int, end_ts: int, limit: int = 30) -> list:
     """Fetch top stories from HN Algolia API for a date range."""
-    url = f"{API_BASE}/search_by_date"
+    # Use /search (not /search_by_date) because it sorts by relevance/popularity
+    url = f"{API_BASE}/search"
     params = {
         "tags": "story",
         "numericFilters": f"created_at_i>{start_ts},created_at_i<{end_ts}",
@@ -56,9 +52,8 @@ def get_stories(start_ts: int, end_ts: int, limit: int = 30) -> list:
         response.raise_for_status()
         data = response.json()
 
-        # Sort by points (popularity)
+        # Already sorted by relevance/popularity
         hits = data.get("hits", [])
-        hits.sort(key=lambda x: x.get("points", 0), reverse=True)
         return hits[:limit]
     except Exception as e:
         print(f"Error fetching stories: {e}")
