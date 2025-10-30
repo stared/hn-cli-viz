@@ -18,11 +18,11 @@ def get_top_story(start_ts: int, end_ts: int) -> Optional[dict]:
     params = {
         "tags": "story",
         "numericFilters": f"created_at_i>{start_ts},created_at_i<{end_ts}",
-        "hitsPerPage": 10,
+        "hitsPerPage": 1000,  # Fetch many to find actual top stories
     }
 
     try:
-        response = httpx.get(url, params=params, timeout=10.0)
+        response = httpx.get(url, params=params, timeout=30.0)
         response.raise_for_status()
         data = response.json()
 
@@ -30,8 +30,13 @@ def get_top_story(start_ts: int, end_ts: int) -> Optional[dict]:
         if not hits:
             return None
 
+        # Filter out stories with no points (likely spam/deleted)
+        valid_hits = [h for h in hits if h.get("points", 0) > 0]
+        if not valid_hits:
+            return None
+
         # Return the story with most points
-        return max(hits, key=lambda x: x.get("points", 0))
+        return max(valid_hits, key=lambda x: x.get("points", 0))
     except Exception as e:
         print(f"Error fetching stories: {e}")
         return None
