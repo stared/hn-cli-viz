@@ -5,6 +5,10 @@ A minimal CLI tool for browsing Hacker News top stories by hierarchical date nav
 ## Features
 
 - **Preview-based navigation**: Each level shows ALL periods with their top story
+- **Aligned display**: Titles start at same column for easy scanning
+- **Spinner animation**: Visual feedback while loading data
+- **ISO weeks**: Monday-Sunday weeks with partial weeks at month boundaries
+- **Clickable stories**: Select any story to open HN discussion in browser
 - Browse by drilling down: year → month → week → day
 - Stories sorted by popularity (points)
 - Clean, minimal interface following the D3.js philosophy
